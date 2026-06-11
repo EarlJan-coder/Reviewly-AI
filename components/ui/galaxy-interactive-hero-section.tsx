@@ -251,7 +251,7 @@ function Navbar() {
             Contact Sales
           </a>
           <a
-            href="#login"
+            href="/login"
             className="hidden text-sm font-medium text-zinc-300 hover:text-white sm:block"
           >
             Sign In
@@ -260,7 +260,7 @@ function Navbar() {
             className="hidden border border-white/10 bg-indigo-500/25 text-white backdrop-blur-lg hover:bg-black/50 sm:inline-flex"
             asChild
           >
-            <a href="#pricing">Start Free Trial</a>
+            <a href="/signup">Start Free Trial</a>
           </Button>
           <button
             className="inline-flex size-10 items-center justify-center rounded-full text-white transition hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-4 focus-visible:ring-offset-black lg:hidden"
@@ -325,7 +325,7 @@ function Navbar() {
             Contact Sales
           </a>
           <a
-            href="#login"
+            href="/login"
             className="rounded-lg py-2 text-sm font-medium text-zinc-300 transition hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             onClick={toggleMobileMenu}
           >
@@ -335,7 +335,7 @@ function Navbar() {
             className="mt-2 border border-white/10 bg-indigo-500/25 text-white backdrop-blur-lg hover:bg-black/50"
             asChild
           >
-            <a href="#pricing" onClick={toggleMobileMenu}>
+            <a href="/signup" onClick={toggleMobileMenu}>
               Start Free Trial
             </a>
           </Button>

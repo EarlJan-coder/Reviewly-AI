@@ -18,7 +18,7 @@ const plans: PricingPlan[] = [
     ],
     description: "Start generating simple study materials for lighter review sessions.",
     buttonText: "Start Free Trial",
-    href: "#login"
+    href: "/signup"
   },
   {
     name: "Student",
