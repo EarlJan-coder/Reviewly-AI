@@ -51,6 +51,7 @@ export function Navbar() {
       >
         <a href="#" className="flex items-center gap-2 font-bold text-zinc-950">
           <span className="flex size-9 items-center justify-center rounded-lg bg-zinc-950 text-white shadow-sm">
+            <BookOpen className="size-4" aria-hidden="true" />
           </span>
           <span>Reviewly AI</span>
         </a>
@@ -69,10 +70,10 @@ export function Navbar() {
 
         <div className="hidden items-center gap-2 md:flex">
           <Button variant="ghost" asChild>
-            <a href="#login">Log in</a>
+            <a href="/login">Log in</a>
           </Button>
           <Button asChild>
-            <a href="#pricing">
+            <a href="/signup">
               Join for free <ArrowRight aria-hidden="true" />
             </a>
           </Button>
@@ -125,12 +126,12 @@ export function MobileMenu({ onClose }: MobileMenuProps) {
         ))}
         <div className="mt-2 grid grid-cols-2 gap-2">
           <Button variant="secondary" asChild>
-            <a href="#login" onClick={onClose}>
+            <a href="/login" onClick={onClose}>
               Log in
             </a>
           </Button>
           <Button asChild>
-            <a href="#pricing" onClick={onClose}>
+            <a href="/signup" onClick={onClose}>
               Join free
             </a>
           </Button>
