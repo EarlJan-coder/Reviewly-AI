@@ -4,10 +4,8 @@ import { documentChunks, documents } from "@/db/schema";
 import type { SessionUser } from "@/lib/permissions";
 import { getDocumentById, updateDocumentStatus } from "@/services/document.service";
 import { readStoredFile } from "@/services/storage.service";
+import { extractTextFromDocumentBuffer, type SupportedDocumentType } from "@/services/extraction.service";
 import { incrementUsage } from "@/services/usage.service";
-
-const PLACEHOLDER_EXTRACTED_TEXT =
-  "This is placeholder extracted text. AI document extraction will be implemented later.";
 
 export async function processDocument(actor: SessionUser, documentId: string) {
   const document = await getDocumentById(actor, documentId);
@@ -47,13 +45,17 @@ export async function processDocument(actor: SessionUser, documentId: string) {
 }
 
 export async function extractTextFromDocument(fileUrl: string, fileType: string) {
-  if (fileType === "TXT") {
-    const buffer = await readStoredFile(fileUrl);
-    const text = buffer.toString("utf8");
-    return text.trim().length > 0 ? text : PLACEHOLDER_EXTRACTED_TEXT;
+  const buffer = await readStoredFile(fileUrl);
+  const fileTypeKey = fileType as SupportedDocumentType;
+  const extractedText = await extractTextFromDocumentBuffer(buffer, fileTypeKey);
+
+  const cleanedText = extractedText.trim();
+
+  if (cleanedText.length === 0) {
+    throw new Error(`No text could be extracted from the uploaded ${fileType} document.`);
   }
 
-  return `${PLACEHOLDER_EXTRACTED_TEXT} ${fileType} extraction is a TODO for a future update.`;
+  return cleanedText;
 }
 
 export function cleanExtractedText(text: string) {
@@ -75,9 +77,7 @@ export function chunkText(text: string) {
     }
   }
 
-  return chunks.length > 0
-    ? chunks
-    : [{ content: PLACEHOLDER_EXTRACTED_TEXT, tokenCount: estimateTokenCount(PLACEHOLDER_EXTRACTED_TEXT) }];
+  return chunks;
 }
 
 export async function saveDocumentChunks(
